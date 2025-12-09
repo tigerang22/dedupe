@@ -57,17 +57,24 @@ def randomPairs(n_records: int, sample_size: int) -> IndicesIterator:
     else:
         try:
             random_pairs = numpy.array(random.sample(range(n), sample_size),
-                                       dtype=numpy.uint)
+                                       dtype=numpy.uint64)
         except OverflowError:
             return randomPairsWithReplacement(n_records, sample_size)
 
     b: int = 1 - 2 * n_records
 
+    # Use signed integer type first to handle potential negative intermediate values
     i = (-b - 2 * numpy.sqrt(2 * (n - random_pairs) + 0.25)) // 2
-    i = i.astype(numpy.uint)
+    i = i.astype(numpy.int64)
 
-    j = random_pairs + i * (b + i + 2) // 2 + 1
-    j = j.astype(numpy.uint)
+    j = random_pairs.astype(numpy.int64) + i * (b + i + 2) // 2 + 1
+
+    # Check for negative values before casting to uint (Python 3.12+ compatibility)
+    if numpy.any(i < 0) or numpy.any(j < 0):
+        return randomPairsWithReplacement(n_records, sample_size)
+
+    i = i.astype(numpy.uint64)
+    j = j.astype(numpy.uint64)
 
     # keyerror issue - i,j could be generated as a number greater than n_records
     # when n_records in the range of ~66,000 to ~92,000 
@@ -102,13 +109,15 @@ def randomPairsWithReplacement(n_records: int, sample_size: int) -> IndicesItera
 
     try:
         random_indices = numpy.random.randint(n_records,
-                                              size=sample_size * 2)
+                                              size=sample_size * 2,
+                                              dtype=numpy.int64)
     except (OverflowError, ValueError):
-        max_int: int = numpy.iinfo('int').max
+        max_int: int = numpy.iinfo(numpy.int64).max
         warnings.warn("Asked to sample pairs from %d records, will only sample pairs from first %d records" % (n_records, max_int))
 
         random_indices = numpy.random.randint(max_int,
-                                              size=sample_size * 2)
+                                              size=sample_size * 2,
+                                              dtype=numpy.int64)
 
     random_indices = random_indices.reshape((-1, 2))
     random_indices.sort(axis=1)

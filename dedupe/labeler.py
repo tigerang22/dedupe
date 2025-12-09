@@ -487,5 +487,6 @@ class Sample(dict):
         if len(d) <= sample_size:
             super().__init__(d)
         else:
-            sample = random.sample(d.keys(), sample_size)
+            # Python 3.12 compatibility: convert dict_keys to list for random.sample()
+            sample = random.sample(list(d.keys()), sample_size)
             super().__init__({k: d[k] for k in sample})

@@ -204,7 +204,8 @@ def sort_pair(a, b):
 
 
 def randomDeque(data):
-    data_q = deque(random.sample(data.items(), len(data)))
+    # Python 3.12 compatibility: convert dict_items to list for random.sample()
+    data_q = deque(random.sample(list(data.items()), len(data)))
 
     return data_q
 
