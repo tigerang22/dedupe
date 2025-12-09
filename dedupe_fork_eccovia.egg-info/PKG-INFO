@@ -1,6 +1,6 @@
 Metadata-Version: 2.4
 Name: dedupe-fork-eccovia
-Version: 2.0.13
+Version: 2.0.15
 Summary: A python library for accurate and scaleable data deduplication and entity-resolution
 Home-page: https://github.com/tigerang22/dedupe
 Author: Forest Gregg
@@ -25,7 +25,7 @@ Classifier: Topic :: Software Development :: Libraries :: Python Modules
 Classifier: Topic :: Scientific/Engineering
 Classifier: Topic :: Scientific/Engineering :: Information Analysis
 License-File: LICENSE
-Requires-Dist: fastcluster; python_version < "3.10"
+Requires-Dist: fastcluster; python_version < "3.13"
 Requires-Dist: dedupe-hcluster
 Requires-Dist: affinegap>=1.3
 Requires-Dist: categorical-distance>=1.9
@@ -38,7 +38,7 @@ Requires-Dist: simplecosine>=1.2
 Requires-Dist: haversine>=0.4.1
 Requires-Dist: BTrees>=4.1.4
 Requires-Dist: zope.index
-Requires-Dist: Levenshtein_search==1.4.5
+Requires-Dist: Levenshtein_search==1.4.6
 Requires-Dist: typing_extensions
 Dynamic: author
 Dynamic: author-email

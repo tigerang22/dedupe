@@ -13,5 +13,5 @@ zope.index
 Levenshtein_search==1.4.6
 typing_extensions
 
-[:python_version < "3.10"]
+[:python_version < "3.13"]
 fastcluster
